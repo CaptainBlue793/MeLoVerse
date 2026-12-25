@@ -1,0 +1,25 @@
+%%{init: {"flowchart": {"nodeSpacing": 28, "rankSpacing": 40, "padding": 10}}}%%
+flowchart TB
+    subgraph BUILD["Built once · Meloverse.ipynb"]
+        direction LR
+        DATA(["{icon:tabler:music}<b>Song lyrics</b><br/>10,000 songs"]) --> TFIDF["{icon:tabler:vector}<b>Turn into numbers</b><br/>TF-IDF"] --> SIM["{icon:tabler:grid-dots}<b>Compare every pair</b><br/>cosine similarity"]
+    end
+    subgraph STORE["Saved files · Git LFS"]
+        direction LR
+        SET[("{icon:tabler:database}<b>MusicSet.pkl</b><br/>songs + lyrics")] ~~~ MAT[("{icon:tabler:database}<b>music_similarity.pkl</b><br/>10,000 × 10,000 scores")]
+    end
+    subgraph APP["Each time you ask · Meloverse.py"]
+        direction LR
+        PICK(["{icon:tabler:heart}<b>Pick a song</b>"]) --> TOP["{icon:tabler:list-numbers}<b>Closest songs</b><br/>5 to 25"] --> ART["{icon:logos:spotify-icon}<b>Album covers</b><br/>Spotify API"] --> PAGE["{icon:logos:streamlit}<b>Results grid</b>"]
+    end
+    BUILD ==> STORE
+    STORE ==>|"loaded when the app starts"| APP
+
+%%include classes.mmd
+    class DATA,PICK input
+    class TFIDF,SIM,TOP,ART process
+    class SET,MAT storage
+    class PAGE ui
+    style BUILD fill:#22C55E14,stroke:#22C55E,stroke-dasharray:4 3
+    style STORE fill:#F9731614,stroke:#F97316,stroke-dasharray:4 3
+    style APP fill:#3B82F614,stroke:#3B82F6,stroke-dasharray:4 3
