@@ -20,3 +20,5 @@ advance: `songs.json` holds the 25 closest songs for each of 10,000 songs, taken
 
 The Streamlit version and the notebook behind the scores are on
 [GitHub](https://github.com/CaptainBlue793/MeLoVerse).
+
+This Space is updated from the `web` folder there after every push, so make changes on GitHub, not here.
