@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  --night: #0d0d1a;
+  --indigo: #1f2143;
+  --raised: #2a2d57;
+  --periwinkle: #90a8f1;
+  --mist: #f5fefd;
+  --muted: #b3b8d6;
+  --spectrum: linear-gradient(90deg, #cc3333, #cc9933, #99cc33, #33cc99, #3399cc, #6633cc, #cc3399);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { min-height: 100%; background: var(--indigo) linear-gradient(var(--night), var(--indigo)) fixed; }
+body { margin: 0; color: var(--mist); font: 400 1rem/1.5 "Open Sans", "Segoe UI", sans-serif; }
+body::before { content: ""; display: block; height: 3px; background: var(--spectrum); }
+main, footer { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+
+header { padding: 3.5rem 0 2.5rem; text-align: center; }
+h1 { margin: 0; font-size: clamp(2.8rem, 9vw, 5.5rem); font-weight: 300; line-height: 1.1; }
+header p { margin: .75rem 0 0; font-size: 1.2rem; }
+
+.controls { display: grid; grid-template-columns: 1fr 7rem auto; gap: 1rem; align-items: end; }
+label { display: block; margin-bottom: .35rem; color: var(--muted); font-size: .9rem; }
+input, select, button { width: 100%; height: 3.1rem; padding: 0 1rem; border: 1px solid #ffffff26; border-radius: 8px; background: var(--indigo); color: var(--mist); font: inherit; }
+input::placeholder { color: var(--muted); }
+button { cursor: pointer; }
+#random { padding: 0 .9rem; white-space: nowrap; background: var(--periwinkle); border-color: transparent; color: var(--night); font-weight: 600; }
+#random:hover { background: #abbdf6; }
+:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid var(--periwinkle); outline-offset: 2px; }
+
+.picker { position: relative; }
+#options { position: absolute; z-index: 2; inset: calc(100% + .35rem) 0 auto; max-height: 21rem; margin: 0; padding: .35rem; overflow-y: auto; list-style: none; border: 1px solid #ffffff26; border-radius: 8px; background: var(--indigo); box-shadow: 0 18px 40px #0009; }
+#options li { padding: .5rem .7rem; border-radius: 5px; cursor: pointer; }
+#options li span { color: var(--muted); }
+#options li[aria-selected="true"] { background: var(--raised); }
+#options .note { color: var(--muted); cursor: default; }
+
+.chosen { display: flex; gap: 1.5rem; align-items: center; margin: 3rem 0 2rem; }
+.chosen .cover { flex: 0 0 8.5rem; }
+.chosen p { margin: 0; color: var(--muted); }
+h2 { margin: .1rem 0; font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+
+#matches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.75rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+#matches button { display: block; height: auto; padding: 0; border: 0; background: none; text-align: left; border-radius: 6px; }
+#matches strong, #matches span { display: block; overflow-wrap: anywhere; }
+#matches strong { margin-top: .7rem; font-weight: 600; line-height: 1.3; }
+#matches span { color: var(--muted); font-size: .92rem; }
+#matches button:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+.cover { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: hsl(var(--hue) 38% 27%); }
+/* Shown until a cover arrives, or for good when there isn't one: a plain record */
+.cover::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, var(--night) 0 5%, hsl(var(--hue) 60% 58%) 5.5% 30%, var(--night) 30.5%); }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+#message { min-height: 1.5rem; margin: 2rem 0 0; text-align: center; }
+footer { padding: 3.5rem 0 2.5rem; color: var(--muted); font-size: .92rem; }
+footer p { max-width: 75ch; margin: 0 0 .5rem; }
+a { color: var(--periwinkle); }
+
+@media (max-width: 900px) { #matches { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 620px) {
+  header { padding: 2.25rem 0 1.75rem; }
+  .controls { grid-template-columns: 1fr 1fr; }
+  .picker { grid-column: 1 / -1; }
+  .chosen { gap: 1rem; margin-top: 2rem; }
+  .chosen .cover { flex-basis: 6rem; }
+  #matches { grid-template-columns: repeat(2, 1fr); }
+}

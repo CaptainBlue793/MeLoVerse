@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeLoVerse</title>
+<meta name="description" content="Pick a song. Get songs with similar lyrics.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title" aria-label="MeLoVerse">MeLoVerse ☊</h1>
+    <p>Pick a song. Get songs with similar lyrics.</p>
+  </header>
+
+  <div class="controls">
+    <div class="picker">
+      <label for="song">Song or artist</label>
+      <input id="song" type="text" role="combobox" aria-expanded="false" aria-controls="options"
+             aria-autocomplete="list" autocomplete="off" spellcheck="false" disabled placeholder="Loading songs…">
+      <ul id="options" role="listbox" aria-label="Songs" hidden></ul>
+    </div>
+    <div>
+      <label for="count">How many</label>
+      <select id="count"><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option></select>
+    </div>
+    <button id="random" type="button" disabled>Pick one for me</button>
+  </div>
+
+  <section id="results" aria-live="polite" hidden>
+    <div class="chosen">
+      <div class="cover" id="chosen-cover"></div>
+      <div>
+        <p>Songs with lyrics like</p>
+        <h2 id="chosen-title"></h2>
+        <p id="chosen-artist"></p>
+      </div>
+    </div>
+    <ol id="matches"></ol>
+  </section>
+  <p id="message" role="status"></p>
+</main>
+<footer>
+  <p>Matches compare the words in the lyrics, so two matching songs may sound nothing alike. The list is a random 10,000 songs, so many well-known ones are missing.</p>
+  <p>Album covers come from Apple's iTunes Search. <a href="https://github.com/CaptainBlue793/MeLoVerse">See the code on GitHub</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

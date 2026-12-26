@@ -3,26 +3,36 @@
 # Import Packages
 import streamlit as st
 import base64
+import os
 import pickle
+import requests
 import spotipy
-from spotipy.oauth2 import SpotifyClientCredentials
+from spotipy.oauth2 import SpotifyClientCredentials, SpotifyOauthError
 
 # Spotify API Credentials
-client_id = "29299b1c0c1f4dada0531793afcd7eb8"
-client_secret = "12f661c55a2c4b739b2efbb0ab9e15c7"
-client_credentials_manager = SpotifyClientCredentials(client_id, client_secret)
-sp = spotipy.Spotify(client_credentials_manager=client_credentials_manager)
+# Read from SPOTIPY_CLIENT_ID and SPOTIPY_CLIENT_SECRET, so they never have to be written in this file
+sp = None
+if os.environ.get("SPOTIPY_CLIENT_ID") and os.environ.get("SPOTIPY_CLIENT_SECRET"):
+    sp = spotipy.Spotify(client_credentials_manager=SpotifyClientCredentials())
+
+# Shown when Spotify isn't set up, can't be reached or doesn't have the song
+NO_POSTER = "https://i.postimg.cc/0QNxYz4V/social.png"
 
 
 # Obtaining Poster via Spotify API for a given song
 def poster(song_name, artist_name):
+    if sp is None:
+        return NO_POSTER
     search_query = f"track:{song_name} artist:{artist_name}"
-    response = sp.search(search_query, type="track", limit=1)
+    try:
+        response = sp.search(search_query, type="track", limit=1)
+    except (spotipy.SpotifyException, SpotifyOauthError, requests.RequestException):
+        return NO_POSTER
 
-    if response and response["tracks"]["items"]:
+    if response and response["tracks"]["items"] and response["tracks"]["items"][0]["album"]["images"]:
         return response["tracks"]["items"][0]["album"]["images"][0]["url"]
     else:
-        return "https://i.postimg.cc/0QNxYz4V/social.png"
+        return NO_POSTER
 
 
 # Recommendation System Function

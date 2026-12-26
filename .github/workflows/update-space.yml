@@ -1,0 +1,45 @@
+name: Update the Hugging Face Space
+
+# Copies the web folder to https://huggingface.co/spaces/Scarletta975/MeLoVerse after every push to main.
+# Needs a repository secret named HF_TOKEN: a Hugging Face token with write access to that Space.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hugging-face-space
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - name: Check that HF_TOKEN is set
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::Add a repository secret named HF_TOKEN, then run this workflow again."
+            exit 1
+          fi
+
+      # Leaves the large Git LFS files behind, because the web folder doesn't use them
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Upload to Hugging Face
+        run: |
+          pip install --quiet huggingface_hub==2.8.0
+          # Without this check, a bad token is reported as "Space not found"
+          if ! hf auth whoami; then
+            echo "::error::Hugging Face does not accept HF_TOKEN. Save the token again: it starts with hf_"
+            exit 1
+          fi
+          hf upload Scarletta975/MeLoVerse web . --repo-type space --commit-message "Update from GitHub ${GITHUB_SHA::7}"
